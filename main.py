@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from fastapi.responses import FileResponse
-import store
+import retrieve
 
 from ask import answer_question
 import anthropic
@@ -48,8 +48,8 @@ def ask(body:AskIn)-> AskOut:
 @app.get("/health")
 def health():
     try:
-        store.cur.execute("SELECT id FROM chunks LIMIT 1")
-        store.cur.fetchone()
+        retrieve.cur.execute("SELECT id FROM chunks LIMIT 1")
+        retrieve.cur.fetchone()
 
         return {"status": "ok"}
 
