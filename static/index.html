@@ -15,8 +15,10 @@
     <h1>AI Teaching Assistant</h1>
     <p>Ask a question about the course materials.</p>
 
-    <input type="text" id="question" placeholder="e.g. what is a while loop?" size="50">
-    <button id="askBtn">Ask</button>
+    <form id="askForm">
+        <input type="text" id="question" placeholder="e.g. what is a while loop?" size="50">
+        <button type="submit">Ask</button>
+    </form>
 
     <div id="answer"></div>
     <div id="sources"></div>
@@ -26,9 +28,10 @@
     <script>
 
 
-    document.getElementById("askBtn").addEventListener("click", async() => {
-
-        const question = document.getElementById("question").value;
+    document.getElementById("askForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const question = document.getElementById("question").value.trim();
+        if (!question) return;
         document.getElementById("answer").innerText = "Thinking...";
         document.getElementById("sources").innerText = "";
 
@@ -38,10 +41,13 @@
             body: JSON.stringify({question: question})
         });
 
+
+
         const data = await res.json();
         document.getElementById("answer").innerText = data.answer || data.detail;
         document.getElementById("sources").innerText =
         data.sources?.length ? "Sources: " + data.sources.map(s => s.doc + " / " + s.heading).join(", ") : "";
+
 
 
     });
