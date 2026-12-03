@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from fastapi.responses import FileResponse
+import store
 
 from ask import answer_question
 import anthropic
@@ -39,3 +40,22 @@ def ask(body:AskIn)-> AskOut:
     except voyageai.error.VoyageError:
         raise HTTPException(status_code=502, detail="Embedding service error")
     return answer
+
+
+
+
+
+@app.get("/health")
+def health():
+    try:
+        store.cur.execute("SELECT id FROM chunks LIMIT 1")
+        store.cur.fetchone()
+
+        return {"status": "ok"}
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
+
